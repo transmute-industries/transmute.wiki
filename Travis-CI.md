@@ -1,0 +1,1 @@
+Why we have things setup the way they are, how we using caching, what our expectations are, policy of not spamming upstream resource providers, policy on build restarts (not acceptable).
