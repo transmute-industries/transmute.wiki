@@ -3,7 +3,15 @@
 
 When registering with Transmute, you will need to create the following:
 - ED25519 Primary Keypair
-- ED25519 Primary Keypair
+- SECP256K1 Primary Keypair
+- ED25519 Primary Keypair Revocation Certificate
+- SECP256K1 Primary Keypair Revocation Certificate
+- ED25519 Recovery Keypair
+- SECP256K1 Recovery Keypair
+
+Transmute uses the primary keypair to identify and register an account with the name and email specified in both keys. We require that a ED25519 and SECP256K1 keypairs be created and sign each other to enable users to leverage their identities in systems based on both ED25519 and SECP256K1 curves.
+
+The revocation certificates and recovery keypairs are necessary to allow for revocation and replacement of existing public keys associated with a user's account. These should be generated with the primary keys to prevent the case where a user's private keys have been compromised and they do not have a way to revoke and reissue new ones.
 
 ### Key Configuration
 
@@ -65,4 +73,25 @@ gpg --export -a AAA4850E4577112FF75B71F7B8BC5B8057CB3424 > ./hpickens_recovery_s
 
 To generate revocation keys for your public keys, you will first need to generate a revocation certificate.
 
-To generate a revocation certificate run the following command
+To generate a revocation certificate run the following command for both primary keys:
+
+```
+gpg --output hpickens_ed25519_revocation_cert.asc --gen-revoke DEDC7F21177BC0F6A2ADE0B0B4938ECC40652D30
+gpg --output hpickens_secp256k1_revocation_cert.asc --gen-revoke 570795C6E0A366137760B6FBAB45E626212326B3
+```
+
+Store these files in a safe place - if your account is ever compromised, you will need to import them into your gpg keyring with the following command:
+
+```
+gpg --import hpickens_ed25519_revocation_cert.asc
+gpg --import hpickens_secp256k1_revocation_cert.asc
+```
+
+After having imported those, export your armored revoked keys:
+
+```
+gpg --output hpickens_ed25519_revoked_public_key.asc --gen-revoke DEDC7F21177BC0F6A2ADE0B0B4938ECC40652D30
+gpg --output hpickens_secp256k1_revoked_public_key.asc --gen-revoke 570795C6E0A366137760B6FBAB45E626212326B3
+```
+
+These keys will allow you to suspend use of your existing public keys in the Transmute Platform. When recovering for compromise, you will be required to upload these prior to uploading your recovery keys.
