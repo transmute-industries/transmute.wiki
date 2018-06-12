@@ -28,3 +28,6 @@ TBD
 4. After uploading their recovery keys, the user's account will be updated to reflect the change in public keys that has taken place during the recovery process.
 
 ## Compromise of Ethereum Address
+On account creation, there should also be the creation of an EventStore for a user. The EventStore will be instantiated with a recovery address and owner.
+
+If the owner is compromised, they can revoke their own access to the EventStore. At this point, the EventStore will be in a suspended state until the 'recover' method is called by the recovery address stored in the contract. This recovery method also requires the additional parameter of a new recovery address to repeat the process, if needed.
