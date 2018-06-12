@@ -22,4 +22,9 @@ TBD
 
 ## Compromise of PGP Key
 
+1. User can will navigate to their profile page and select the "Upload Revocation Keys" button.
+2. User will be navigated to a page where they are to upload their revocation keys. If the user is unfamiliar with the generation of these, they can reference the [wiki entry](https://github.com/transmute-industries/transmute/wiki/Registration#generating-revocation-keys)
+3. Upon validation of the revocation keys, the user will be directed to a recovery screen where they can upload the recovery keys they generated when signing up for Transmute. Prior to uploading their recovery keys, they will need to create new revocation certificates for their recovery keys as well as new recovery keys for their recovery keys. [This process](https://github.com/transmute-industries/transmute/wiki/Registration#generating-revocation-keys) is the same as when signing up with the difference being that we have already generated the primary keypairs (our recovery keys).
+4. After uploading their recovery keys, the user's account will be updated to reflect the change in public keys that has taken place during the recovery process.
+
 ## Compromise of Ethereum Address
