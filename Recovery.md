@@ -18,7 +18,8 @@ They will then be asked which of the following has been compromised - their emai
 
 ### After failure to recover previous email and creation of a new email
 
-TBD
+1. User will create new PGP Keypairs to serve as their recovery keys.
+2. When uploading these recovery keys to Transmute, the account will be updated with the email stored as metadata on these keys.
 
 ## Compromise of PGP Key
 
@@ -28,6 +29,9 @@ TBD
 4. After uploading their recovery keys, the user's account will be updated to reflect the change in public keys that has taken place during the recovery process.
 
 ## Compromise of Ethereum Address
-On account creation, there should also be the creation of an EventStore for a user. The EventStore will be instantiated with a recovery address and owner.
 
-If the owner is compromised, they can revoke their own access to the EventStore. At this point, the EventStore will be in a suspended state until the 'recover' method is called by the recovery address stored in the contract. This recovery method also requires the additional parameter of a new recovery address to repeat the process, if needed.
+On account creation, an EventStore is also created for each user. Each EventStore will be instantiated with a recovery address and owner.
+
+If the owner is compromised, they can revoke their own access to the EventStore. At this point, the EventStore will be in a suspended state until the 'recover' method is called by the recovery address stored in the contract. This recovery method also requires the additional parameter of a new recovery address to repeat the process.
+
+In the case that the recovery address has been lost, then the EventStore will be left as an artifact from the previous identity and the user will be forced to create a new one.
