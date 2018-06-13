@@ -15,8 +15,6 @@ How it works:
 
 This pattern closely resembles the Redux way of managing state for frontend applications and is 100% compatible.
 
-## Transmute CLI
-
 ## Transmute Dashboard
 
 The Transmute Dashboard is the user-facing component of our enterprise blockchain solution. The dashboard provides LDAP functionality with blockchain-compatibility and extendability. 
@@ -26,3 +24,9 @@ For how we implement and integrate blockchain functionality into the LDAP design
 - [Registration](https://github.com/transmute-industries/transmute/wiki/Registration)
 - [Recovery](https://github.com/transmute-industries/transmute/wiki/Recovery)
 - [Groups](https://github.com/transmute-industries/transmute/wiki/Groups)
+
+## Transmute CLI
+
+The Transmute CLI provides the same functionality as the dashboard from your command line. This is useful for anyone building on Transmute or developers who are leveraging some of the blockchain and cryptographic aspects of our platform.
+
+The CLI also allows for interaction with the Transmute Network, a decentralized network for building and scaling blockchain-based applications. As the network comes online, we will be updating with details here.
