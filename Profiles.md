@@ -18,10 +18,14 @@ If this field is not empty, it means that the account is in a state of suspensio
 
 If this field is empty, it means that the user has not indicated a compromise of their public keys and that the public keys in the directory are a secure means of communicating with this user.
 
-### Public Key Infrastructure
+## Directories (PKI) and Address Books (DPKI)
 
-In a directory (public key infrastructure), users will be able to see all other users of the system via a centrally managed, public directory. Users can use the public keys listed in the directory for messaging purposes.
+In Transmute, there are two systems that are supported for discovering peers in the network.
 
-### Decentralized Public Key Infrastructure
+### Directory
 
-In this model, users will keep track of their own address books with no centrally managed directory. Users will need to discovery each other via sharing of public key information via another medium; after having added another user's public key and information to your address book, it will persist there until removed by the address book owner.
+In a directory, users will be able to see all other users of the system via a centrally managed, public directory. Users can use the public keys listed in the directory for messaging purposes.
+
+### Address Book
+
+With an address book, users will keep track of their own address books with no centrally managed directory. Users will need to discovery each other via sharing of public key information via another medium; after having added another user's public key and information to your address book, it will persist there until removed by the address book owner.
