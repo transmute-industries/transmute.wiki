@@ -20,12 +20,16 @@ If this field is empty, it means that the user has not indicated a compromise of
 
 ## Directories (PKI) and Address Books (DPKI)
 
-In Transmute, there are two systems that are supported for discovering peers in the network.
+In Transmute, there are two systems that are supported for discovering peers. 
 
 ### Directory
+
+In the user dashboard, we support a centrally-managed directory where every users' public keys are publicly accessible.
 
 In a directory, users will be able to see all other users of the system via a centrally managed, public directory. Users can use the public keys listed in the directory for messaging purposes.
 
 ### Address Book
+
+In the network, we support decentralized public key infrastructure whereby each node has a copy of the peers it is aware of in the network with no centralized source of truth. 
 
 With an address book, users will keep track of their own address books with no centrally managed directory. Users will need to discovery each other via sharing of public key information via another medium; after having added another user's public key and information to your address book, it will persist there until removed by the address book owner.
