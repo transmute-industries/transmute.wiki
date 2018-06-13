@@ -18,10 +18,10 @@ If this field is not empty, it means that the account is in a state of suspensio
 
 If this field is empty, it means that the user has not indicated a compromise of their public keys and that the public keys in the directory are a secure means of communicating with this user.
 
-### Centralized Directory (PKI)
+### Public Key Infrastructure
 
-In a centralized (public key infrastructure) directory, users will be able to see all other users of the system via a centrally managed, public directory. 
+In a directory (public key infrastructure), users will be able to see all other users of the system via a centrally managed, public directory. Users can use the public keys listed in the directory for messaging purposes.
 
-### Decentralized Directory (DPKI)
+### Decentralized Public Key Infrastructure
 
-In a centralized (decentralized public key infrastructure) directory, users will be able to see all other users of the system via a centrally managed, public directory. 
+In this model, users will keep track of their own address books with no centrally managed directory. Users will need to discovery each other via sharing of public key information via another medium; after having added another user's public key and information to your address book, it will persist there until removed by the address book owner.
