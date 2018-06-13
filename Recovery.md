@@ -32,6 +32,8 @@ They will then be asked which of the following has been compromised - their emai
 
 On account creation, an EventStore is also created for each user. Each EventStore will be instantiated with a recovery address and owner.
 
-If the owner is compromised, they can revoke their own access to the EventStore. At this point, the EventStore will be in a suspended state until the 'recover' method is called by the recovery address stored in the contract. This recovery method also requires the additional parameter of a new recovery address to repeat the process.
+1. If the owner is compromised, EventStore access to their address will be automatically revoked upon revocation of their public Keypairs. At this point, the EventStore will be in a suspended state.
+2. The user will then call the 'recover' method  of the EventStore from the specified recovery address stored in the contract. This recovery method also requires the additional parameter of a new recovery address to repeat the process.
+3. If the proper recovery address has called this method, the owner and recovery addresses will be updated with their new values and the smart contract will be able to resume normal functionality.
 
 In the case that the recovery address has been lost, then the EventStore will be left as an artifact from the previous identity and the user will be forced to create a new one.
