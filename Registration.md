@@ -62,3 +62,28 @@ After signing your primary key with your recovery key, you can now export the ar
 gpg --export -a 570795C6E0A366137760B6FBAB45E626212326B3 > ./hpickens_secp256k1_public_key.asc
 gpg --export -a AAA4850E4577112FF75B71F7B8BC5B8057CB3424 > ./hpickens_recovery_secp256k1_public_key.asc
 ```
+
+### Generating A New Recovery Key
+
+If your primary key is compromised and you need to replace it with your recovery key, you will need to first generate a new key following the same instructions as when [generating primary and recovery keys](https://github.com/transmute-industries/transmute/wiki/Registration#generating-primary-and-recovery-keys) when registering. In this case, you will only need to generate one new key, though.
+
+After generating this key, make sure to locate your existing recovery key in your local gpg keyring with the command:
+
+```
+gpg --list-keys
+```
+
+After identifying your existing recovery key, you will need to sign it with your new recovery key (the key that was just generated), like so:
+
+```
+gpg -u A72EA5CE9751BEEA1E6A79C30B5C7F1662DF51E5 --sign-key AAA487B8BC5B805577112FF7CB350E475B71F424
+```
+
+You will then be able to export these keys with the following commands:
+
+```
+gpg --export -a A72EA5CE9751BEEA1E6A79C30B5C7F1662DF51E5 > ./hpickens_secp256k1_public_key.asc
+gpg --export -a AAA487B8BC5B805577112FF7CB350E475B71F424 > ./hpickens_recovery_secp256k1_public_key.asc
+```
+
+You will then upload these to Transmute whereby the previous public key will be replaced by your previous recovery key and the previous recovery key will be replaced by the new recovery key (round robin style).
