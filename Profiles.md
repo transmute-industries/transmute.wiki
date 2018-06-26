@@ -2,21 +2,8 @@ In the Transmute Platform, a profile refers to the publicly available informatio
 
 ### Profile Anatomy
 
-**SECP256K1 Public Key**
-This key is used to communicate with / on any protocols, networks, hardware, and software leveraging the SECP256K1 for their cryptography (Bitcoin, Ethereum,...)
-
-**SECP256K1 Public Revocation Key**
-If this field is not empty, it means that the account is in a state of suspension where the user has revoked their existing public keys, but has not yet uploaded their recovery keys to replace them.
-
-If this field is empty, it means that the user has not indicated a compromise of their public keys and that the public keys in the directory are a secure means of communicating with this user.
-
-**ED25519 Public Key**
-This key is used to communicate with / on any protocols, networks, hardware, and software leveraging the ED25519 for their cryptography (TLS, SSH, Stellar,...)
-
-**ED25519 Public Revocation Key**
-If this field is not empty, it means that the account is in a state of suspension where the user has revoked their existing public keys, but has not yet uploaded their recovery keys to replace them.
-
-If this field is empty, it means that the user has not indicated a compromise of their public keys and that the public keys in the directory are a secure means of communicating with this user.
+**DID Document**
+This document follows the [Decentralized Identity Specification](https://w3c-ccg.github.io/did-spec/) and is used to manage the user's secp256k1 public key as well as any claims, services, or additional keys associated with the user's account. The secp256k1 public key is used to communicate with / on any protocols, networks, hardware, and software leveraging the SECP256K1 for their cryptography (Bitcoin, Ethereum,...)
 
 ### Directory
 
