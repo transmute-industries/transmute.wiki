@@ -1,4 +1,4 @@
-The purpose of this guide is to explain how to use the transmute cli, framework and platform locally for decentralized application development.
+The purpose of this guide is to explain how to use the transmute cli, framework and platform on macOS for decentralized application development.
 
 If you encounter any problems following this guide, please [open an issue](https://github.com/transmute-industries/transmute/issues/new).
 
