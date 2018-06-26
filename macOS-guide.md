@@ -1,6 +1,6 @@
 The purpose of this guide is to explain how to use the transmute cli, framework and platform locally for decentralized application development.
 
-If you encounter any problems following this guide, PLEASE [open an issue](https://github.com/transmute-industries/transmute/issues/new).
+If you encounter any problems following this guide, please [open an issue](https://github.com/transmute-industries/transmute/issues/new).
 
 ### Getting Started
 
