@@ -19,5 +19,5 @@ They will then be asked which of the following has been compromised - their emai
 ## Compromise of PGP Key
 
 1. User can will navigate to their profile page and select the "Upload Recovery Key" button.
-2. User will be navigated to a page where they are to upload their new primary key (previous recovery key) and their new recovery key (recovery key of their previous recovery key). If the user is unfamiliar with the generation of these, they can reference the [wiki entry](https://github.com/transmute-industries/transmute/wiki/Registration#generating-primary-and-recovery-keys)
+2. User will be navigated to a page where they are to upload their new primary key (previous recovery key) and their new recovery key (recovery key of their previous recovery key). If the user is unfamiliar with the generation of these, they can reference the [wiki entry](https://github.com/transmute-industries/transmute/wiki/Registration#generating-a-new-recovery-key)
 3. After uploading their recovery keys, the user's account will be updated to reflect the change in public keys that has taken place during the recovery process.
