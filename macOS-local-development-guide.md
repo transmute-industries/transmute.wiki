@@ -1,0 +1,19 @@
+The purpose of this guide is to explain how to use the transmute cli, framework and platform locally for decentralized application development.
+
+If you encounter any problems following this guide, PLEASE open an issue :)
+
+### Getting Started
+
+First we need to install some global dependencies, such as minikube. We provide a bootstrap script to automate this process, you should review the script before running it:
+
+```
+source <(curl -Ls https://git.io/transmute_bootstrap)
+```
+
+Once the bootstrap is complete, you will have the transmute cli installed globally.
+
+To provision a minikube cluster locally:
+
+```
+transmute k8s provision-minikube macOS-cluster
+```
