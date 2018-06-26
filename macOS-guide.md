@@ -17,3 +17,9 @@ To provision a minikube cluster locally:
 ```
 transmute k8s provision-minikube macOS-cluster
 ```
+
+Next, we will install some microservices in the cluster, ganache for ethereum development, and ipfs for storage. We will configure access to them through kong, an api gateway:
+
+```
+transmute k8s init macOS-cluster
+```
