@@ -30,7 +30,12 @@ Once this completes, you will have a `~/.transmute` directory, which contains a 
 cd ~/.transmute/git/transmute/packages/transmute-dashboard
 npm i
 NODE_TLS_REJECT_UNAUTHORIZED='0' TRANSMUTE_ENV='minikube' npm run truffle:migrate
-npm run start
 ```
 
 Edit `./src/transmute-config/index.js` to `const TRANSMUTE_ENV = process.env.TRANSMUTE_ENV || 'minikube';`
+
+Start the app locally:
+
+```
+TRANSMUTE_ENV='minikube' npm run start
+```
