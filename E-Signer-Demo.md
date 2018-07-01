@@ -18,3 +18,9 @@ Then migrate the contracts to local ganache (running in docker-compose).
 ```
 npm run truffle:migrate
 ```
+
+Now start the dashboard:
+
+```
+npm run start
+```
