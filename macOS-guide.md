@@ -39,3 +39,7 @@ Start the app locally:
 ```
 npm run start
 ```
+
+You will see an error because ganache cert is invalid, open network console, and open the link that is failing because of cert issue. Click proceed, so chrome knows to ignore the error.
+
+Refresh the app.
