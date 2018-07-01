@@ -24,3 +24,5 @@ Now start the dashboard:
 ```
 npm run start
 ```
+
+You may need to clear local storage data.
