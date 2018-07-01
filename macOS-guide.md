@@ -29,5 +29,6 @@ Once this completes, you will have a `~/.transmute` directory, which contains a 
 ```
 cd ~/.transmute/git/transmute/packages/transmute-dashboard
 npm i
+NODE_TLS_REJECT_UNAUTHORIZED='0' TRANSMUTE_ENV='minikube' npm run truffle:migrate
 npm run start
 ```
