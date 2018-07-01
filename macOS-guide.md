@@ -37,5 +37,5 @@ Edit `./src/transmute-config/index.js` to `const TRANSMUTE_ENV = process.env.TRA
 Start the app locally:
 
 ```
-TRANSMUTE_ENV='minikube' npm run start
+npm run start
 ```
