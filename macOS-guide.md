@@ -23,3 +23,11 @@ Next, we will install some microservices in the cluster, ganache for ethereum de
 ```
 transmute k8s init macOS-cluster
 ```
+
+Once this completes, you will have a `~/.transmute` directory, which contains a dashboard app that is preconfigured to use your local cluster.
+
+```
+cd ~/.transmute/git/transmute/packages/transmute-dashboard
+npm i
+npm run start
+```
