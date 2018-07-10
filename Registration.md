@@ -1,6 +1,4 @@
-## Manual Instruction (GPG Only)
-[Keysigning with GPG](https://wiki.debian.org/Keysigning) is a good reference and can be used as a how to for generating keys with GPG and signing other keys with them.
-
+# Registration with Transmute
 When registering with Transmute, you will need to create the following:
 - SECP256K1 Primary Keypair
 - SECP256K1 Recovery Keypair
@@ -8,6 +6,32 @@ When registering with Transmute, you will need to create the following:
 Transmute uses the primary keypair to identify and register an account with the name and email specified in the public key. We require that a SECP256K1 primary keypair be created and signed by a SECP256K1 recovery keypair when registering in our system.
 
 The recovery keypair is necessary to allow for revocation and replacement of the existing public key associated with a user's account. This keypair will be generated with the primary keypair to prevent the case where a user's private key has been compromised and they do not have a way to revoke and reissue a new keypair.
+
+## Key Management w/ Transmute CLI (WIP)
+
+Before proceeding, follow the [MacOS Guide](https://github.com/transmute-industries/transmute/wiki/macOS-guide) for setting up your local environment.
+
+Once your environment has been configured, run the following to generate your registration keys.
+
+```
+$ transmute
+$ generate-keys
+```
+
+This will ask you for some basic information - full name, email, and a passphrase in order to generate your keypairs. In order to register with Transmute, you will need to have control of the email address you list here (you will not be able to register with an email that you do not control).
+
+After the keys have been generated, you will be able to access them in your GPG keyring with:
+
+```
+gpg --list-keys
+```
+
+### Exporting Your Keys (WIP)
+
+### Generating A New Recovery Key (WIP)
+
+## Manual Key Management (GPG Only)
+[Keysigning with GPG](https://wiki.debian.org/Keysigning) is a good reference and can be used as a how to for generating keys with GPG and signing other keys with them.
 
 ### Key Configuration
 
