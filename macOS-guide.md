@@ -40,8 +40,4 @@ Start the app locally:
 npm run start
 ```
 
-You will see an error because ganache cert is invalid, open network console, and open the link that is failing because of cert issue. Click proceed, so chrome knows to ignore the error.
-
-Refresh the app.
-
-TODO: E-Signature Demo is currently broken due to IPFS CERT issues. Need to update setup to remove ssl from kong proxy for local development.
+Click the E-Signer Demo.
