@@ -11,6 +11,7 @@ The recovery keypair is necessary to allow for revocation and replacement of the
 
 Before proceeding, follow the [MacOS Guide](https://github.com/transmute-industries/transmute/wiki/macOS-guide) for setting up your local environment.
 
+### Generating Primary and Recovery Keys
 Once your environment has been configured, run the following to generate your registration keys.
 
 ```
