@@ -15,15 +15,13 @@ Before proceeding, follow the [MacOS Guide](https://github.com/transmute-industr
 Once your environment has been configured, run the following to generate your registration keys.
 
 ```
-$ transmute
-$ generate-keys
+$ transmute generate-keys
 ```
 
 This will ask you for a passphrase in order to generate your keypairs. After the keys have been generated, you will be able to access them in your GPG keyring with:
 
 ```
-$ transmute
-$ list-keys
+$ transmute list-keys
 ```
 
 ### Exporting Your Keys (WIP)
@@ -31,8 +29,7 @@ $ list-keys
 To export a private key, you will need to first copy the fingerprint of the key you wish to copy to your clipboard. To get a key's fingerprint, run:
 
 ```
-$ transmute
-$ list-keys
+$ transmute list-keys
 ```
 
 You should be returned something that looks like the following:
@@ -52,8 +49,7 @@ sub   secp256k1 2018-07-11 [E]
 After copying the fingerprint, run:
 
 ```
-$ transmute
-$ export-private-key
+$ transmute export-private-key
 ```
 
 Input your key's fingerprint and passphrase and your private key will be output to the command line.
@@ -63,8 +59,7 @@ Input your key's fingerprint and passphrase and your private key will be output 
 to generate a new recovery key, you will need to copy the fingerprint of your existing recovery key to your clipboard using the same instructions as [exporting your keys](https://github.com/transmute-industries/transmute/wiki/Registration#exporting-your-keys-(wip)). After copying your recovery key's fingerprint, run:
 
 ```
-$ transmute
-$ generate-recovery-key
+$ transmute generate-recovery-key
 ```
 
 Input your key's fingerprint and a new passphrase, and your new recovery key will be created and added to your keyring.
@@ -93,14 +88,14 @@ Please modify this as needed. For the purposes of this repository, we will be ge
 These commands will generate these keys for you and add them to your gpg keyring (please update the filenames accordingly):
 
 ```
-gpg --batch --yes --gen-key gen-secp256k1.ecdsa
-gpg --batch --yes --gen-key gen-secp256k1.ecdsa
+$ gpg --batch --yes --gen-key gen-secp256k1.ecdsa
+$ gpg --batch --yes --gen-key gen-secp256k1.ecdsa
 ```
 
 After adding these keys, you can view the keys in your keyring with:
 
 ```
-gpg --list-keys
+$ gpg --list-keys
 ```
 
 ### Signing Your Primary Key
@@ -108,7 +103,7 @@ gpg --list-keys
 Get the identifiers for each key (located under 'pub' when listing) and sign the primary key with the recovery key like so:
 
 ```
-gpg -u BEEA1E6AA72EADF515CE975179C30B5C7F1662E5 --sign-key AAA4850E4577112FF75B71F7B8BC5B8057CB3424
+$ gpg -u BEEA1E6AA72EADF515CE975179C30B5C7F1662E5 --sign-key AAA4850E4577112FF75B71F7B8BC5B8057CB3424
 ```
 
 Note, the `-u` flag is to specify the local user that is going to be performing the `--sign-key` operation.
@@ -120,8 +115,8 @@ These commands will ask if you really wish to do this and ask for your passphras
 After signing your primary key with your recovery key, you can now export the armored keys to be used when registering and recovering with the Transmute Platform.
 
 ```
-gpg --export -a 570795C6E0A366137760B6FBAB45E626212326B3 > ./primary_key.asc
-gpg --export -a AAA4850E4577112FF75B71F7B8BC5B8057CB3424 > ./recovery_key.asc
+$ gpg --export -a 570795C6E0A366137760B6FBAB45E626212326B3 > ./primary_key.asc
+$ gpg --export -a AAA4850E4577112FF75B71F7B8BC5B8057CB3424 > ./recovery_key.asc
 ```
 
 ### Generating A New Recovery Key
@@ -131,20 +126,20 @@ If your primary key is compromised and you need to replace it with your recovery
 After generating this key, make sure to locate your existing recovery key in your local gpg keyring with the command:
 
 ```
-gpg --list-keys
+$ gpg --list-keys
 ```
 
 After identifying your existing recovery key, you will need to sign it with your new recovery key (the key that was just generated), like so:
 
 ```
-gpg -u A72EA5CE9751BEEA1E6A79C30B5C7F1662DF51E5 --sign-key AAA487B8BC5B805577112FF7CB350E475B71F424
+$ gpg -u A72EA5CE9751BEEA1E6A79C30B5C7F1662DF51E5 --sign-key AAA487B8BC5B805577112FF7CB350E475B71F424
 ```
 
 You will then be able to export these keys with the following commands:
 
 ```
-gpg --export -a A72EA5CE9751BEEA1E6A79C30B5C7F1662DF51E5 > ./primary_key.asc
-gpg --export -a AAA487B8BC5B805577112FF7CB350E475B71F424 > ./recovery_key.asc
+$ gpg --export -a A72EA5CE9751BEEA1E6A79C30B5C7F1662DF51E5 > ./primary_key.asc
+$ gpg --export -a AAA487B8BC5B805577112FF7CB350E475B71F424 > ./recovery_key.asc
 ```
 
 You will then upload these to Transmute whereby the previous public key will be replaced by your previous recovery key and the previous recovery key will be replaced by the new recovery key (round robin style).
