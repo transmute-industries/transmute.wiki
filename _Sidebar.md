@@ -11,6 +11,5 @@
 * Standards
   * PGP
   * DID
-* Contributing
-  * Contributions
+* [Contributing](https://github.com/transmute-industries/transmute/wiki/Contributing)
   * [Testing](https://github.com/transmute-industries/transmute/wiki/Travis-CI)
