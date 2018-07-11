@@ -19,17 +19,55 @@ $ transmute
 $ generate-keys
 ```
 
-This will ask you for some basic information - full name, email, and a passphrase in order to generate your keypairs. In order to register with Transmute, you will need to have control of the email address you list here (you will not be able to register with an email that you do not control).
-
-After the keys have been generated, you will be able to access them in your GPG keyring with:
+This will ask you for a passphrase in order to generate your keypairs. After the keys have been generated, you will be able to access them in your GPG keyring with:
 
 ```
-gpg --list-keys
+$ transmute
+$ list-keys
 ```
 
 ### Exporting Your Keys (WIP)
 
+To export a private key, you will need to first copy the fingerprint of the key you wish to copy to your clipboard. To get a key's fingerprint, run:
+
+```
+$ transmute
+$ list-keys
+```
+
+You should be returned something that looks like the following:
+
+```
+pub   secp256k1 2018-07-11 [SC]
+      B03F12806C1E250946EFA84AEF854E46F0DD5A9F <=== PRIMARY KEY FINGERPRINT
+uid           [ unknown] 
+sub   secp256k1 2018-07-11 [E]
+
+pub   secp256k1 2018-07-11 [SC]
+      9B6B06577A9603CC3B3A3AA6846CF3F17F94DCD8 <=== RECOVERY KEY FINGERPRINT
+uid           [ unknown] 
+sub   secp256k1 2018-07-11 [E]
+```
+
+After copying the fingerprint, run:
+
+```
+$ transmute
+$ export-private-key
+```
+
+Input your key's fingerprint and passphrase and your private key will be output to the command line.
+
 ### Generating A New Recovery Key (WIP)
+
+to generate a new recovery key, you will need to copy the fingerprint of your existing recovery key to your clipboard using the same instructions as [exporting your keys](https://github.com/transmute-industries/transmute/wiki/Registration#exporting-your-keys-(wip)). After copying your recovery key's fingerprint, run:
+
+```
+$ transmute
+$ generate-recovery-key
+```
+
+Input your key's fingerprint and a new passphrase, and your new recovery key will be created and added to your keyring.
 
 ## Manual Key Management (GPG Only)
 [Keysigning with GPG](https://wiki.debian.org/Keysigning) is a good reference and can be used as a how to for generating keys with GPG and signing other keys with them.
