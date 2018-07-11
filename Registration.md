@@ -82,13 +82,11 @@ Here is an example of a file you can use that will allow you to batch your GPG k
 Key-Type: ecdsa
 Key-Curve: secp256k1
 Key-Usage: sign auth
-Name-Real: Hank Pickens (secp256k1)
-Name-Email: hpickens@example.com
 Expire-Date: 1000d
 Passphrase: y33h4w, 73x45!
 ```
 
-Please modify this as needed. For the purposes of this repository, we will be generating two secp256k1 keypairs (primary and recovery) - so, the only things that would be updated here are the last four fields listed. When you create these keypairs, please note that you should keep your 'Name-Real' and 'Name-Email' the same for both recovery and primary keys - this if because we use the values stored on your public key (email, name) to update your account information during registration or recovery.
+Please modify this as needed. For the purposes of this repository, we will be generating two secp256k1 keypairs (primary and recovery) - so, the only things that would be updated here are the last four fields listed. When you create these keypairs, please note that you should not include 'Name-Real' and 'Name-Email' in this configuration.
 
 ### Generating Primary and Recovery Keys
 
@@ -122,8 +120,8 @@ These commands will ask if you really wish to do this and ask for your passphras
 After signing your primary key with your recovery key, you can now export the armored keys to be used when registering and recovering with the Transmute Platform.
 
 ```
-gpg --export -a 570795C6E0A366137760B6FBAB45E626212326B3 > ./hpickens_secp256k1_public_key.asc
-gpg --export -a AAA4850E4577112FF75B71F7B8BC5B8057CB3424 > ./hpickens_recovery_secp256k1_public_key.asc
+gpg --export -a 570795C6E0A366137760B6FBAB45E626212326B3 > ./primary_key.asc
+gpg --export -a AAA4850E4577112FF75B71F7B8BC5B8057CB3424 > ./recovery_key.asc
 ```
 
 ### Generating A New Recovery Key
@@ -145,8 +143,8 @@ gpg -u A72EA5CE9751BEEA1E6A79C30B5C7F1662DF51E5 --sign-key AAA487B8BC5B805577112
 You will then be able to export these keys with the following commands:
 
 ```
-gpg --export -a A72EA5CE9751BEEA1E6A79C30B5C7F1662DF51E5 > ./hpickens_secp256k1_public_key.asc
-gpg --export -a AAA487B8BC5B805577112FF7CB350E475B71F424 > ./hpickens_recovery_secp256k1_public_key.asc
+gpg --export -a A72EA5CE9751BEEA1E6A79C30B5C7F1662DF51E5 > ./primary_key.asc
+gpg --export -a AAA487B8BC5B805577112FF7CB350E475B71F424 > ./recovery_key.asc
 ```
 
 You will then upload these to Transmute whereby the previous public key will be replaced by your previous recovery key and the previous recovery key will be replaced by the new recovery key (round robin style).
