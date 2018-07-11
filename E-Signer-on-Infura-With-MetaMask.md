@@ -17,3 +17,5 @@ Now, we'll walk through doing a testnet deployment of the E-Signer Demo using In
 ```
 cd ~/.transmute/git/transmute/packages/transmute-dashboard
 ```
+
+Modify `.example.env` to `.env` with the correct values for Infura, and your deployment wallet.
