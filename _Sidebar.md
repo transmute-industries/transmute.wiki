@@ -1,7 +1,7 @@
 ### [Home](https://github.com/transmute-industries/transmute/wiki)
 
 ### Setup
-  * [Mac](https://github.com/transmute-industries/transmute/wiki/macOS-guide)
+  * [Mac](https://github.com/transmute-industries/transmute/wiki/Mac-Setup-Guide)
 
 ### Demos
   * [E-Signer](https://github.com/transmute-industries/transmute/wiki/E-Signer-Demo)
