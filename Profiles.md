@@ -1,4 +1,4 @@
-In the Transmute Platform, a profile refers to the publicly available information of a user of the system; profiles include the basic account information necessary for the identifying and interacting with others.
+In the Transmute Platform, a profile refers to the publicly available information of a user of the system - at this point, this only consists of their DID Document which contains their public key.
 
 ### Profile Anatomy
 
