@@ -13,3 +13,7 @@ $ bash <(curl -Ls https://git.io/transmute_bootstrap)
 Once the bootstrap is complete, you will have the transmute cli installed globally.
 
 Now, we'll walk through doing a testnet deployment of the E-Signer Demo using Infura.
+
+```
+cd ~/.transmute/git/transmute/packages/transmute-dashboard
+``
