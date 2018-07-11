@@ -18,4 +18,10 @@ Now, we'll walk through doing a testnet deployment of the E-Signer Demo using In
 cd ~/.transmute/git/transmute/packages/transmute-dashboard
 ```
 
+Before we do a testnet deployment, we need to verify that everything is working locally.
+
+```
+transmute k8s provision-minikube macOS-cluster
+```
+
 Modify `.example.env` to `.env` with the correct values for Infura, and your deployment wallet.
