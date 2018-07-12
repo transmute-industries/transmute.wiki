@@ -45,6 +45,16 @@ Navigate to the MetaMask page, which helps fund your account on testnets.
 http://localhost:3000/metamask
 ```
 
+Alternatively, you can grab a private key from ganache, which will have some test ether in it.
+
+```
+export GANACHE_POD_NAME=$(kubectl get pods --namespace default -l "app=ganache,release=ganache"  -o jsonpath="{.items[0].metadata.name}")
+kubectl logs $GANACHE_POD_NAME | head -n 40
+```
+
+Use the account import feature of MetaMask to import the private key.
+
+
 Once you have funds in MetaMask, you can proceed to the demo.
 
 ```
