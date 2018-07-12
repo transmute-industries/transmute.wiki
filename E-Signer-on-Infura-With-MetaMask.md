@@ -27,6 +27,10 @@ transmute k8s provision-minikube macOS-cluster
 transmute k8s init macOS-cluster
 ```
 
+Migrate contracts into minikube testnet:
 
+```
+TRANSMUTE_ENV='minikube' truffle migrate 
+```
 
 Modify `.example.env` to `.env` with the correct values for Infura, and your deployment wallet.
