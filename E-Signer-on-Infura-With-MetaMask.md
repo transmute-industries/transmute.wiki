@@ -20,8 +20,13 @@ cd ~/.transmute/git/transmute/packages/transmute-dashboard
 
 Before we do a testnet deployment, we need to verify that everything is working locally.
 
+Spin up an ethereum testnet and ipfs in minikube:
+
 ```
 transmute k8s provision-minikube macOS-cluster
+transmute k8s init macOS-cluster
 ```
+
+
 
 Modify `.example.env` to `.env` with the correct values for Infura, and your deployment wallet.
