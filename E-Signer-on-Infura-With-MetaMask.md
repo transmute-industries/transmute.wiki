@@ -33,4 +33,24 @@ Migrate contracts into minikube testnet:
 TRANSMUTE_ENV='minikube' npm run truffle:migrate
 ```
 
+Now start the dashboard web app:
+
+```
+npm run start
+```
+
+Navigate to the MetaMask page, which helps fund your account on testnets.
+
+```
+http://localhost:3000/metamask
+```
+
+Once you have funds in MetaMask, you can proceed to the demo.
+
+```
+http://localhost:3000/demo
+```
+
 Modify `.example.env` to `.env` with the correct values for Infura, and your deployment wallet.
+
+Testnet deployment instructions coming soon!
