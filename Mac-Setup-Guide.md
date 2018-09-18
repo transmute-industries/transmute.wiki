@@ -15,7 +15,7 @@ Once the bootstrap is complete, you will have the transmute cli installed global
 To provision a minikube cluster locally:
 
 ```
-$ transmute k8s provision-minikube macOS-cluster
+$ transmute k8s provision-minikube macOS-cluster --vmdriver virtualbox 
 ```
 
 Next, we will install some microservices in the cluster, ganache for ethereum development, and ipfs for storage. We will configure access to them through kong, an api gateway:
